@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#59233a">
+<title>Pairs of Us · Thanusan &amp; Kiruththika</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#fff8f0;color:#452836;font:1.06rem/1.55 Georgia,serif}
+main {width:min(92%,36rem);margin:0 auto;padding:1.4rem 0 3rem}
+header {display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9c7bb;padding-bottom:.7rem}
+header span {font-size:1.5rem;font-style:italic}
+a {color:#672a41;text-underline-offset:4px}
+h1,h2 {line-height:1.08;font-weight:400;letter-spacing:-.045em}
+h1 {font-size:clamp(3.4rem,10vw,5.6rem);margin:1.6rem 0 .65rem}
+h1 i {color:#8a3953}
+p {margin:.55rem 0 1rem}
+.tools {display:flex;align-items:center;justify-content:space-between;margin:1rem 0 .65rem;font:600 .9rem system-ui;color:#693049}
+button {font:inherit;cursor:pointer;touch-action:manipulation}
+#restart {background:none;color:inherit;border:1px solid #b7989d;border-radius:2rem;padding:.6rem 1rem;min-height:44px}
+.board {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,12px)}
+.card {min-width:0;aspect-ratio:4/5;border:4px double #bf8194;border-radius:12px;background:radial-gradient(ellipse at 15% 10%,#84445b,#552038 82%);color:#ffe3d3;display:grid;align-content:center;justify-items:center;gap:.2rem;font-size:clamp(1.5rem,6vw,2.3rem)}
+.card small {font:600 clamp(.75rem,2.7vw,.92rem)/1.25 system-ui;overflow-wrap:anywhere}
+.card.revealed {color:#512738;background:#fff0dc;border-color:#b98567}
+.card.matched {color:#4a3541;background:#f2dcd6;border-style:solid;border-width:2px}
+.card:disabled {opacity:1;cursor:default}
+:focus-visible {outline:3px solid #1f6470;outline-offset:2px}
+#message {min-height:3.2em;margin-top:1rem}
+#letter {background:#59233a;color:#fff3df;padding:1.4rem clamp(1rem,5vw,2.2rem);border-radius:12px}
+#letter h2 {font-size:2.3rem;margin:0 0 1rem}
+#letter p[lang=ta] {font:1rem/1.9 system-ui,sans-serif}
+.sign {font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<header><span>T ♡ K</span><a href="index.html">Our story</a></header>
+<h1>Pairs <i>of us.</i></h1>
+<p>Kiruththika, turn over two cards at a time. Find both halves of each memory to open my anniversary letter.</p>
+<div class="tools"><span id="count">0 of 4 pairs</span><button id="restart" type="button">Start again</button></div>
+<div id="board" class="board" role="group" aria-label="Memory cards"></div>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="letter" hidden aria-labelledby="letter-title">
+<h2 id="letter-title" tabindex="-1">My dear Kiruththika,</h2>
+<p lang="ta">பள்ளிக்கூடத்தில ஒரே வகுப்பில இருந்த நாம, அடுத்த வருஷம் ஒரே வீட்டில வாழப் போறோம்னு நினைக்கும்போது எனக்கே சிரிப்பு வருது. அப்போ உன்னோட பேசுறதுக்குத் தயங்கின நான், இப்போ என்ன நடந்தாலும் முதல்ல உன்கிட்டதான் சொல்லணும்னு நினைக்கிறேன்.</p>
+<p>Ten years after my first proposal, it’s still you. Happy anniversary, my dear. ♥</p>
+<p class="sign">Always yours,<br>M.Thanusan</p>
+</section>
+<noscript>Please enable JavaScript to play the memory game.</noscript>
+</main>
+<script>
+'use strict';
+const memories = [
+  {icon:'💌', name:'Proposal', story:'2 December 2016. Your half-yes gave me a reason to remember this date forever.'},
+  {icon:'📚', name:'Our class', story:'Two Commerce students in the same class. Even that school apology letter became one of our memories.'},
+  {icon:'🎓', name:'Degrees', story:'Your B.Com at Eastern University and my IT degree at SLIIT. We did what you hoped we would, my dear.'},
+  {icon:'💍', name:'Engaged', story:'25 October 2026. The girl from my O/L days became my fiancée.'}
+];
+const board = document.querySelector('#board');
+const message = document.querySelector('#message');
+const count = document.querySelector('#count');
+const letter = document.querySelector('#letter');
+let first = null;
+let hideTimer = null;
+let pairs = 0;
+
+function paint(card, visible) {
+  const memory = memories[Number(card.dataset.memory)];
+  const position = Number(card.dataset.position) + 1;
+  card.classList.toggle('revealed', visible);
+  card.textContent = visible ? memory.icon : '♡';
+  if (visible) {
+    const caption = document.createElement('small');
+    caption.textContent = memory.name;
+    card.append(caption);
+  }
+  card.setAttribute('aria-label', visible ? 'Card ' + position + ', ' + memory.name : 'Turn over card ' + position);
+}
+
+function flip(card) {
+  if (hideTimer !== null || card === first || card.disabled) return;
+  paint(card, true);
+  if (!first) {
+    first = card;
+    message.textContent = 'You found ' + memories[Number(card.dataset.memory)].name + '. Choose a second card.';
+    return;
+  }
+  const previous = first;
+  first = null;
+  if (previous.dataset.memory !== card.dataset.memory) {
+    message.textContent = 'Two different memories. Try another pair.';
+    hideTimer = setTimeout(() => {
+      paint(previous, false);
+      paint(card, false);
+      hideTimer = null;
+    }, 1300);
+    return;
+  }
+  for (const matched of [previous, card]) {
+    matched.classList.add('matched');
+    matched.disabled = true;
+  }
+  pairs++;
+  count.textContent = pairs + ' of 4 pairs';
+  message.textContent = memories[Number(card.dataset.memory)].story;
+  if (pairs === memories.length) {
+    letter.hidden = false;
+    document.querySelector('#letter-title').focus();
+  }
+}
+
+function start() {
+  clearTimeout(hideTimer);
+  hideTimer = null;
+  first = null;
+  pairs = 0;
+  letter.hidden = true;
+  board.replaceChildren();
+  count.textContent = '0 of 4 pairs';
+  message.textContent = 'Choose any card to begin.';
+  const deck = memories.flatMap((_, index) => [index, index]);
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  deck.forEach((memory, position) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card';
+    card.dataset.memory = memory;
+    card.dataset.position = position;
+    paint(card, false);
+    card.addEventListener('click', () => flip(card));
+    board.append(card);
+  });
+}
+document.querySelector('#restart').addEventListener('click', start);
+start();
+</script>
+</body>
+</html>
