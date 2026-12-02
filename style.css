@@ -1,0 +1,254 @@
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:#fcf6eb;
+  color:#391c25;
+  font:17px/1.65 Georgia,serif
+}
+a {
+  color:inherit
+}
+header,main,footer {
+  width:min(1120px,90%);
+  margin:auto
+}
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ccbcab;
+  padding:20px 0
+}
+.mono {
+  font:italic 28px Georgia;
+  color:#782e44
+}
+.nav,.label,button,.button,.postmark,summary {
+  font-family:system-ui,sans-serif
+}
+.nav {
+  display:flex;
+  gap:24px;
+  font-size:14px
+}
+.nav a {
+  text-decoration:none
+}
+.hero {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5%;
+  align-items:center;
+  padding:clamp(45px,8vw,114px) 0
+}
+.label {
+  font-size:12px;
+  font-weight:650;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#854054
+}
+h1,h2,h3,p {
+  margin:0
+}
+h1 {
+  font-size:clamp(58px,8vw,112px);
+  line-height:.88;
+  font-weight:400;
+  letter-spacing:-.065em;
+  margin:22px 0
+}
+h1 i {
+  display:block;
+  color:#802e46
+}
+p {
+  max-width:56ch
+}
+.hero p {
+  margin:25px 0
+}
+.button {
+  display:inline-block;
+  background:#622239;
+  color:white;
+  border-radius:100px;
+  padding:12px 22px;
+  text-decoration:none;
+  font-size:15px
+}
+.cover {
+  background:radial-gradient(ellipse at 30% 0,#895265,transparent 75%),#511b2f;
+  border-radius:48% 48% 3px 3px;
+  min-height:355px;
+  aspect-ratio:1.27;
+  display:grid;
+  place-items:center;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden
+}
+.cover:before {
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:1px solid #cca59377;
+  border-radius:inherit
+}
+.envelope {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:72%;
+  aspect-ratio:1.58;
+  background:#dbc39f;
+  transform:rotate(-9deg);
+  box-shadow:4px 18px 22px #26071970
+}
+.envelope:before,.envelope:after {
+  content:"";
+  position:absolute;
+  inset:0
+}
+.envelope:before {
+  background:linear-gradient(25deg,#ecdac0,#e3cdab);
+  clip-path:polygon(0 100%,49% 35%,100% 100%)
+}
+.envelope:after {
+  background:linear-gradient(160deg,#fff2dd,#d8bd97);
+  clip-path:polygon(0 0,100% 0,50% 61%)
+}
+.seal {
+  z-index:1;
+  background:radial-gradient(at 35% 30%,#b26064,#771f38 70%);
+  color:#f1c6a1;
+  border:4px double #aa606b;
+  border-radius:45% 52% 48% 50%;
+  width:51px;
+  height:50px;
+  text-align:center;
+  line-height:42px;
+  font-size:24px;
+  box-shadow:2px 3px 4px #66302e55
+}
+.postmark {
+  position:absolute;
+  bottom:6%;
+  color:#f3d8c8;
+  font-size:12px;
+  letter-spacing:.15em
+}
+.section {
+  border-top:1px solid #ccbcab;
+  padding:54px 0
+}
+h2 {
+  font-size:clamp(40px,5vw,64px);
+  letter-spacing:-.045em;
+  line-height:1.1;
+  font-weight:400;
+  margin:10px 0 35px
+}
+.moment {
+  display:grid;
+  grid-template-columns:28% 1fr;
+  gap:25px;
+  padding:24px 0;
+  border-top:1px solid #ddd0bf
+}
+.moment .label {
+  padding-top:6px
+}
+h3 {
+  font-size:clamp(25px,3vw,35px);
+  font-weight:400;
+  line-height:1.2;
+  margin-bottom:9px
+}
+.note {
+  background:#582036;
+  color:#fff4e4;
+  text-align:center;
+  padding:50px 22px;
+  border-radius:5px
+}
+.note .label {
+  color:#f0c4ab
+}
+.note h2 {
+  font-style:italic;
+  margin-bottom:24px
+}
+summary {
+  cursor:pointer;
+  border:1px solid #cfaa9a;
+  border-radius:30px;
+  width:fit-content;
+  margin:auto;
+  padding:9px 20px;
+  font-size:15px
+}
+.paper {
+  margin:26px auto 0;
+  background:#fff4e2;
+  color:#482030;
+  max-width:570px;
+  padding:clamp(22px,5vw,48px);
+  text-align:left;
+  box-shadow:4px 5px #d2b995
+}
+.paper p+p {
+  margin-top:16px
+}
+.signature {
+  font-style:italic;
+  font-size:25px
+}
+footer {
+  display:flex;
+  justify-content:space-between;
+  padding:25px 0;
+  font-style:italic;
+  color:#693447
+}
+a:focus-visible,summary:focus-visible {
+  outline:3px solid #b97735;
+  outline-offset:4px
+}
+@media(max-width:680px) {
+  .hero {
+    grid-template-columns:1fr;
+    gap:32px
+  }
+  .cover {
+    min-height:0;
+    max-height:320px;
+    width:100%
+  }
+  .moment {
+    display:block
+  }
+  .moment .label {
+    display:block;
+    margin-bottom:9px
+  }
+  .nav {
+    gap:16px
+  }
+  .section {
+    padding:38px 0
+  }
+  footer {
+    font-size:14px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto
+  }
+}
